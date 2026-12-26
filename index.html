@@ -502,7 +502,7 @@ function tutStep(dt){
 function tutEnd(){
  save.tut=true;store();home();$('title').hidden=true;
  const F=(i,t,d)=>`<div class="fact"><i>${icon(i)}</i><div><b class="px">${t}</b>${d}</div></div>`;
- menu(`<div class="sheet"><h2>Tu es prêt</h2>${F('etoile','Niveaux','Chaque ennemi donne de l\'expérience. À chaque niveau, choisis 1 amélioration sur 3 pour la partie.')}${F('oeil','Pactes','Certains boss proposent un grand pouvoir contre une malédiction. Tu peux refuser et te soigner.')}${F('coeur','Temple','Ton héros gagne aussi des niveaux, même si tu perds. Ses talents restent pour toujours et débloquent 2 nouveaux tracés.')}${F('bouclier','Trois chemins','Le Voyage raconte l\'histoire, Les Épreuves enchaînent 4 actes de combats, et Sans fin teste ta résistance.')}<div class="row"><button class="r" id="t1">Jouer</button><button id="t2">Accueil</button></div></div>`);
+ menu(`<div class="sheet"><h2>Tu es prêt</h2>${F('etoile','Niveaux','Chaque ennemi donne de l\'expérience. À chaque niveau, choisis 1 amélioration sur 3 pour la partie.')}${F('oeil','Pactes','Certains boss proposent un grand pouvoir contre une malédiction. Tu peux refuser et te soigner.')}${F('coeur','Temple','Dans Les Épreuves et Sans fin, ton héros gagne des niveaux, même si tu perds. Ses talents restent pour toujours et débloquent 2 nouveaux tracés.')}${F('bouclier','Trois chemins','Le Voyage raconte l\'histoire, Les Épreuves enchaînent 4 actes de combats, et Sans fin teste ta résistance.')}<div class="row"><button class="r" id="t1">Jouer</button><button id="t2">Accueil</button></div></div>`);
  $('t1').onclick=safe(()=>modes());$('t2').onclick=home;
 }
 function firstRun(){
@@ -1743,9 +1743,9 @@ function exWave(){
 }
 function advWon(){
  hz=[];B=[];if(adv.o.sp=='inf')adv.r+=2.5,adv.w.push(arena(wave)[0].flatMap(([t,n])=>Array(Math.round(n*1.5)).fill(t)).sort(()=>R()-.5));if(wave<adv.w.length)return exWave();
- const o=adv.o,id=adv.room,g0=run;if(!o.sp)adv.c[id]=adv.n;if(o.b)adv.c[id]=1e6;const up=gain(Math.round(g0*.7));run=0;mode='ex';path=null;go=null;exHud();sfx('bien');
+ const o=adv.o,id=adv.room,g0=run;if(!o.sp)adv.c[id]=adv.n;if(o.b)adv.c[id]=1e6;run=0;mode='ex';path=null;go=null;exHud();sfx('bien');
  if(S.bell)h0.hp=Math.min(S.hpM,h0.hp+S.bell);h0.hp=Math.min(S.hpM,h0.hp+.25);
- const g=pc(o.b?60:o.re?7:14+rm.d*4),x=g+', +'+pv(.25+(S.bell||0))+' PV'+(up?'. Ton héros passe niveau '+save.hl:'')+'.';exSave();
+ const g=pc(o.b?60:o.re?7:14+rm.d*4),x=g+', +'+pv(.25+(S.bell||0))+' PV.';exSave();
  if(o.sp=='ermite'){adv.f.er=1;return dlg(TX.ermite1,()=>exLearn('rond'))}
  const a=rm.aft;if(o.b){
   if(a=='corb1')return dlg(TX.corb1,()=>exShow('Une relique',giveRel('plume'),'plume',()=>advPick('Ce combat t\'a changé',exBack,x)));
@@ -1765,13 +1765,13 @@ function advWon(){
  }
  if(rm.piege&&!adv.f['i:'+id]){adv.f['i:'+id]=1;return dlg(TX.piege,exBack)}
  if(rm.up&&!o.re)return advPick('Victoire',exBack,x);
- say(g);if(up)exNote('Ton héros passe niveau '+save.hl+' !');exBack();
+ say(g);exBack();
 }
 function advOver(){
  if(window.lame&&lame.onDie)lame.onDie(adv.room);
- const fz=adv.room,ff=fz=='xy'||fz=='xq',g=ff?0:Math.round(adv.gold/3),up=gain(Math.round(run*.7));run=0;adv.gold-=g;adv.n++;const a=adv;sfx('defaite');boss=null;seal=null;$('boss').hidden=true;$('combo').hidden=true;
+ const fz=adv.room,ff=fz=='xy'||fz=='xq',g=ff?0:Math.round(adv.gold/3);run=0;adv.gold-=g;adv.n++;const a=adv;sfx('defaite');boss=null;seal=null;$('boss').hidden=true;$('combo').hidden=true;
  E=[];B=[];hz=[];Z=[];a.hp=null;h0.hp=S.hpM;if(ff){if(fz=='xy')a.f.calD=(a.f.calD|0)+1;exEnter('xp');return dlg(fz=='xy'?TX.fin2x:TX.fin3x,()=>finCard(fz=='xy'?'La fin de quelqu\'un d\'autre':'Le milieu du chapitre',fz=='xy'?'Il cherche déjà une meilleure version.':'Il manque toujours une dernière page.',exBack))}exEnter(a.sh);if(a.sh=='a1'){h0.x=W/2;h0.y=Y_(66)}
- dlg([['','','Du blanc. Du froid. Tu ouvres les yeux dans la neige.'+(g?' Il te manque '+g+' pièces.':'')+(up?' Ton héros passe niveau '+save.hl+'.':'')]],exBack);
+ dlg([['','','Du blanc. Du froid. Tu ouvres les yeux dans la neige.'+(g?' Il te manque '+g+' pièces.':'')]],exBack);
 }
 // ---- décor d'un écran
 function exPaint(){
